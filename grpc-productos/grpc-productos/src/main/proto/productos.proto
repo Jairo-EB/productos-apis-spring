@@ -1,0 +1,58 @@
+syntax = "proto3";
+
+package productos;
+
+option java_multiple_files = true;
+option java_package = "com.example.grpc_productos.proto";
+
+message Empty {}
+
+message Producto {
+  int64 id = 1;
+  string nombre = 2;
+  string descripcion = 3;
+  double precio = 4;
+}
+
+message ProductoId {
+  int64 id = 1;
+}
+
+message ProductoCreateRequest {
+  string nombre = 1;
+  string descripcion = 2;
+  double precio = 3;
+}
+
+message ProductoUpdateRequest {
+  int64 id = 1;
+  string nombre = 2;
+  string descripcion = 3;
+  double precio = 4;
+}
+
+message ProductoResponse {
+  Producto producto = 1;
+}
+
+message ProductosResponse {
+  repeated Producto productos = 1;
+}
+
+message DeleteResponse {
+  bool ok = 1;
+}
+
+message WatchRequest {
+  int32 segundos = 1;
+}
+
+service ProductoService {
+  rpc Crear(ProductoCreateRequest) returns (ProductoResponse);
+  rpc Obtener(ProductoId) returns (ProductoResponse);
+  rpc Listar(Empty) returns (ProductosResponse);
+  rpc Actualizar(ProductoUpdateRequest) returns (ProductoResponse);
+  rpc Eliminar(ProductoId) returns (DeleteResponse);
+
+  rpc Watch(WatchRequest) returns (stream ProductosResponse);
+}
